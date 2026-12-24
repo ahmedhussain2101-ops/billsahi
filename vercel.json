@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "",
+  "installCommand": "pip install -r requirements.txt",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index" },
+    { "source": "/docs", "destination": "/api/index" },
+    { "source": "/openapi.json", "destination": "/api/index" },
+    { "source": "/", "destination": "/api/index" },
+    { "source": "/app.js", "destination": "/api/index" },
+    { "source": "/styles.css", "destination": "/api/index" }
+  ]
+}

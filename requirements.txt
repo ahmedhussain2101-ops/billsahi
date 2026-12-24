@@ -1,0 +1,10 @@
+# BillSahi — runtime dependencies.
+# Kept deliberately lean: this is the file Vercel installs, and serverless Python
+# functions have a size limit. No onnxruntime here — see requirements-local.txt.
+fastapi>=0.110
+pydantic>=2.6
+python-multipart>=0.0.9
+httpx>=0.27
+pypdf>=4.2
+pdfplumber>=0.11
+pillow>=10.0

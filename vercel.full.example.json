@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "OPTIONAL, STRONGER CONFIG — rename this file to vercel.json once your deployment works.",
+    "It pins a longer timeout and bundles the generated sample-bill PDFs.",
+    "Only add the 'functions' block AFTER api/index.py is definitely in your GitHub repo,",
+    "otherwise Vercel fails the build with: [unused_function] the pattern doesn't match any",
+    "Serverless Functions inside the api directory.",
+    "The default vercel.json deliberately omits it so that error is impossible."
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "",
+  "installCommand": "pip install -r requirements.txt",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index" },
+    { "source": "/docs", "destination": "/api/index" },
+    { "source": "/openapi.json", "destination": "/api/index" },
+    { "source": "/", "destination": "/api/index" },
+    { "source": "/app.js", "destination": "/api/index" },
+    { "source": "/styles.css", "destination": "/api/index" }
+  ],
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{backend/app/tariff/*.json,backend/app/static/samples/**,frontend/**}",
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  }
+}
